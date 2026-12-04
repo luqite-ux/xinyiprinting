@@ -33,7 +33,7 @@ export function CertificateShowcase({ detailed = false }: { detailed?: boolean }
                     loading="lazy"
                     className={cn(
                       'size-full transition-transform duration-500 group-hover:scale-105',
-                      cert.id === 'rohs-attestation' ? 'object-contain bg-white p-2' : 'object-cover',
+                      cert.id === 'rohs' ? 'object-contain bg-white p-2' : 'object-cover',
                     )}
                   />
                   <span className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/95 text-slate-900 shadow">

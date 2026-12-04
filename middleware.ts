@@ -2,37 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { evaluateHostSeoDecision, resolveCanonicalFormalHost } from '@/lib/seo-host-guard'
 import { protectPreviewResponse } from '@/lib/site-content/preview-protection'
 import { SESSION_COOKIE } from '@/lib/admin-session'
-
-const TENANT_ID = process.env.NEXT_PUBLIC_TENANT_ID || process.env.TENANT_ID || 'fbd48e75-7d91-4ea9-94b0-f832c0509a65'
-const GUARD_EXEMPT_PREFIXES = ['/admin', '/api', '/_next', '/service-expired', '/favicon.ico', '/icon', '/apple-icon', '/robots.txt', '/sitemap.xml']
-
-let cachedGuard: { expiresAt: number; blocked: boolean } | null = null
-
-async function isServiceExpired(): Promise<boolean> {
-  const now = Date.now()
-  if (cachedGuard && cachedGuard.expiresAt > now) return cachedGuard.blocked
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  if (!supabaseUrl || !serviceKey) return false
-  try {
-    const res = await fetch(
-      `${supabaseUrl.replace(/\/+$/, '')}/rest/v1/tenant_service_terms?tenant_id=eq.${encodeURIComponent(TENANT_ID)}&select=enforcement_enabled,expires_on&limit=1`,
-      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` }, signal: AbortSignal.timeout(2500) },
-    )
-    if (!res.ok) return false
-    const rows = (await res.json()) as Array<{ enforcement_enabled?: boolean; expires_on?: string | null }>
-    const row = rows?.[0]
-    let blocked = false
-    if (row?.enforcement_enabled === true && row?.expires_on) {
-      const exp = Date.parse(row.expires_on)
-      if (Number.isFinite(exp) && exp < now) blocked = true
-    }
-    cachedGuard = { expiresAt: now + 30_000, blocked }
-    return blocked
-  } catch {
-    return false // fail-open
-  }
-}
+import { isServiceGuardExcludedPath, isWebsiteServiceAvailable } from '@/lib/service-status'
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
@@ -50,11 +20,10 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // 1. Service expiry guard (default OFF, fail-open, exempt /admin /api /service-expired)
-  const isExempt = GUARD_EXEMPT_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
-  if (!isExempt) {
-    const expired = await isServiceExpired()
-    if (expired) {
+  // 1. Service expiry guard (v2, default OFF, 800ms timeout fail-open, 60s instance cache)
+  if (!isServiceGuardExcludedPath(pathname)) {
+    const available = await isWebsiteServiceAvailable()
+    if (!available) {
       const url = request.nextUrl.clone()
       url.pathname = '/service-expired'
       return NextResponse.rewrite(url, { status: 503 })
