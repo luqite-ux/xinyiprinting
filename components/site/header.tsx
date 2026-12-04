@@ -10,7 +10,7 @@ import { NAV, IMG } from '@/lib/data'
 import { siteTypographyStyle } from '@/lib/site-content/typography'
 import { cn } from '@/lib/utils'
 
-type NavItem = { label: string; href: string }
+type NavItem = { id?: string; label: string; href: string }
 
 function isActive(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname.startsWith(href)
@@ -25,8 +25,10 @@ export function Header({
 } = {}) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  const items = navItems && navItems.length > 0 ? navItems : NAV
-  const linkStyle = siteTypographyStyle(navStyles, 'items[].label')
+  const items: NavItem[] = navItems && navItems.length > 0 ? navItems : NAV
+  const getLinkStyle = (item: NavItem) =>
+    (item.id ? siteTypographyStyle(navStyles, `items.${item.id}.label`) : undefined) ||
+    siteTypographyStyle(navStyles, 'items[].label')
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
@@ -45,7 +47,7 @@ export function Header({
               href={item.href}
               aria-current={isActive(pathname, item.href) ? 'page' : undefined}
               data-hq-typo="home.navigation.items[].label"
-              style={linkStyle}
+              style={getLinkStyle(item)}
               className={cn(
                 'hq-typography relative rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:text-primary',
                 isActive(pathname, item.href) &&
@@ -76,7 +78,7 @@ export function Header({
                     href={item.href}
                     onClick={() => setOpen(false)}
                     data-hq-typo="home.navigation.items[].label"
-                    style={linkStyle}
+                    style={getLinkStyle(item)}
                     className={cn(
                       'hq-typography border-b border-border py-3 text-base font-medium text-slate-800',
                       isActive(pathname, item.href) && 'text-primary',

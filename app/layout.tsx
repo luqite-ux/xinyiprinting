@@ -67,9 +67,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   const navModule = getPageModule(snapshot, '/', 'navigation')
   const rawNavItems = Array.isArray(navModule?.values?.items)
-    ? (navModule.values.items as Array<{ label?: unknown; href?: unknown }>)
+    ? (navModule.values.items as Array<{ id?: unknown; label?: unknown; href?: unknown }>)
         .filter((it) => typeof it?.label === 'string' && typeof it?.href === 'string' && it.label.trim() && it.href.trim())
-        .map((it) => ({ label: String(it.label), href: String(it.href) }))
+        .map((it) => ({ id: typeof it.id === 'string' ? it.id : undefined, label: String(it.label), href: String(it.href) }))
     : undefined
 
   const orgJsonLd = {

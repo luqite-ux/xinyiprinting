@@ -216,19 +216,19 @@ export const getArticles = unstable_cache(
     if (!db) return []
     const { data } = await db
       .from('articles')
-      .select('id,slug,title,title_i18n,summary,summary_i18n,content,content_i18n,featured_image,published_at,is_published')
+      .select('id,slug,title,title_i18n,excerpt,excerpt_i18n,content,content_i18n,featured_image,published_at,is_published')
       .eq('tenant_id', TENANT_ID)
       .eq('is_published', true)
       .order('published_at', { ascending: false })
     return (data || []).map((row) => {
       const ti = (row.title_i18n || {}) as Record<string, string>
-      const si = (row.summary_i18n || {}) as Record<string, string>
+      const si = (row.excerpt_i18n || {}) as Record<string, string>
       const ci = (row.content_i18n || {}) as Record<string, string>
       return {
         id: row.id,
         slug: row.slug,
         title: ti.en || row.title || '',
-        summary: si.en || row.summary || '',
+        summary: si.en || row.excerpt || '',
         content: ci.en || row.content || '',
         featured_image: row.featured_image || null,
         published_at: row.published_at || null,
