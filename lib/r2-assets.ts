@@ -1,0 +1,35 @@
+// Auto-generated from verified R2 media manifest (205 customer assets)
+export const R2 = {
+  logo: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/brand/logo.png",
+  faviconIco: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/brand/favicon.ico",
+  iconPng: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/brand/icon.png",
+  appleIconPng: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/brand/apple-icon.png",
+  banners: [
+    "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/banners/banner-1.webp",
+    "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/banners/banner-2.webp",
+    "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/banners/banner-3.webp",
+  ] as const,
+  company: {
+    entrance: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片1.webp",
+    offsetPress: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片2.webp",
+    pressControl: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片3.webp",
+    foldingMachine: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片4.webp",
+    office: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片5.webp",
+    digitalColorPress: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片6.webp",
+    bookletFinishing: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片7.webp",
+    highSpeedPrinter: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片8.webp",
+    laminatingMachine: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片9.webp",
+    rotaryLabelPress: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片10.webp",
+    dieCuttingMachine: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片11.webp",
+    paperCutter: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片12.webp",
+    bindingMachine: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片13.webp",
+  },
+  certs: {
+    highTech: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/certs/img-204.webp",
+    rohsPdf: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/certs/pdf-page-1.webp",
+    printingLicense: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/certs/img-202.webp",
+    printingLicenseAlt: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/certs/img-201.webp",
+    businessLicense: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/certs/img-203.webp",
+    businessLicenseCopy: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/certs/xlsx-image1.webp",
+  },
+} as const
