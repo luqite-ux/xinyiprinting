@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { IMG, IMG_ALT } from '@/lib/data'
+import { siteTypographyStyle } from '@/lib/site-content/typography'
 import { cn } from '@/lib/utils'
 
 const SLIDES = [
@@ -31,10 +32,22 @@ const SLIDES = [
   },
 ]
 
-export function HeroCarousel() {
+export function HeroCarousel({
+  heroValues,
+  heroStyles,
+}: {
+  heroValues?: Record<string, unknown>
+  heroStyles?: Record<string, unknown>
+} = {}) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(false)
+
+  const titleStyle = siteTypographyStyle(heroStyles, 'title')
+  const subtitleStyle = siteTypographyStyle(heroStyles, 'subtitle')
+  const primaryTitle = typeof heroValues?.title === 'string' && heroValues.title.trim() ? heroValues.title.trim() : SLIDES[0].title
+  const primarySubtitle = typeof heroValues?.subtitle === 'string' && heroValues.subtitle.trim() ? heroValues.subtitle.trim() : SLIDES[0].text
+  const slides = SLIDES.map((s, idx) => (idx === 0 ? { ...s, title: primaryTitle, text: primarySubtitle } : s))
 
   useEffect(() => {
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -65,14 +78,14 @@ export function HeroCarousel() {
       className="relative bg-white outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
     >
       <div className="grid">
-        {SLIDES.map((s, i) => {
+        {slides.map((s, i) => {
           const active = i === index
           return (
             <div
-              key={s.title}
+              key={i}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${SLIDES.length}`}
+              aria-label={`${i + 1} of ${slides.length}`}
               aria-hidden={!active}
               className={cn(
                 'col-start-1 row-start-1 flex flex-col transition-opacity duration-700 lg:relative lg:block',
@@ -107,13 +120,23 @@ export function HeroCarousel() {
                     <span className="h-0.5 w-6 bg-primary" aria-hidden="true" />
                     {s.eyebrow}
                   </p>
-                  <h1 className={cn('mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-balance text-ink sm:text-4xl lg:text-5xl', i !== 0 && 'hidden')}>
+                  <h1
+                    data-hq-typo={i === 0 ? 'home.hero.title' : undefined}
+                    style={i === 0 ? titleStyle : undefined}
+                    className={cn('hq-typography mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-balance text-ink sm:text-4xl lg:text-5xl', i !== 0 && 'hidden')}
+                  >
                     {s.title}
                   </h1>
                   <h2 className={cn('mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-balance text-ink sm:text-4xl lg:text-5xl', i === 0 && 'hidden')}>
                     {s.title}
                   </h2>
-                  <p className="mt-4 text-base leading-relaxed text-pretty text-slate-700 lg:text-lg">{s.text}</p>
+                  <p
+                    data-hq-typo={i === 0 ? 'home.hero.subtitle' : undefined}
+                    style={i === 0 ? subtitleStyle : undefined}
+                    className="hq-typography mt-4 text-base leading-relaxed text-pretty text-slate-700 lg:text-lg"
+                  >
+                    {s.text}
+                  </p>
                   <div className="mt-7 flex flex-wrap gap-3">
                     <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary-hover">
                       <Link href="/contact" tabIndex={active ? 0 : -1}>

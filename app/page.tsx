@@ -9,21 +9,31 @@ import { OemProcess } from '@/components/home/oem-process'
 import { BuyerFaq } from '@/components/home/buyer-faq'
 import { RfqSection } from '@/components/site/rfq-section'
 import { getCategories, getProducts, getTenantSettings } from '@/lib/supabase-data'
+import { getPageModule, getSiteContent } from '@/lib/site-content/site-content'
 
 export const revalidate = 60
 
 export default async function HomePage() {
-  const [products, categories, settings] = await Promise.all([
+  const [products, categories, settings, snapshot] = await Promise.all([
     getProducts(),
     getCategories(),
     getTenantSettings(),
+    getSiteContent('en'),
   ])
 
+  const heroModule = getPageModule(snapshot, '/', 'hero')
+  const productsIntroModule = getPageModule(snapshot, '/', 'products_intro')
+
   return (
-    <>
-      <HeroCarousel />
+    <div {...(snapshot?.version ? { 'data-hq-content-version': snapshot.version } : {})}>
+      <HeroCarousel heroValues={heroModule?.values} heroStyles={heroModule?.styles} />
       <KpiMetrics />
-      <ProductCategories products={products} categories={categories} />
+      <ProductCategories
+        products={products}
+        categories={categories}
+        introValues={productsIntroModule?.values}
+        introStyles={productsIntroModule?.styles}
+      />
       <WhyUsBento />
       <IndustryCases products={products} />
       <FactoryEquipment />
@@ -31,6 +41,6 @@ export default async function HomePage() {
       <OemProcess />
       <BuyerFaq />
       <RfqSection id="home-rfq-contact" products={products} settings={settings} />
-    </>
+    </div>
   )
 }

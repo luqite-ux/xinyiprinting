@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { evaluateHostSeoDecision, resolveCanonicalFormalHost } from '@/lib/seo-host-guard'
+import { protectPreviewResponse } from '@/lib/site-content/preview-protection'
 
 const TENANT_ID = process.env.NEXT_PUBLIC_TENANT_ID || process.env.TENANT_ID || 'fbd48e75-7d91-4ea9-94b0-f832c0509a65'
 const GUARD_EXEMPT_PREFIXES = ['/admin', '/api', '/_next', '/service-expired', '/favicon.ico', '/icon', '/apple-icon', '/robots.txt', '/sitemap.xml']
@@ -67,6 +68,7 @@ export async function middleware(request: NextRequest) {
 
   const res = NextResponse.next()
   for (const [k, v] of Object.entries(decision.headers)) res.headers.set(k, v)
+  protectPreviewResponse(res.headers, request.cookies.has('__Host-hq-site-preview'))
   return res
 }
 
