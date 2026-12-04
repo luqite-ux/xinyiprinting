@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
-const ADMIN_ORIGIN = (process.env.ADMIN_ORIGIN || 'https://admin.globle-trade.com').replace(/\/+$/, '')
+const adminUrl = (process.env.NEXT_PUBLIC_ADMIN_URL || 'https://admin.globle-trade.com')
+  .trim()
+  .replace(/[\r\n]/g, '')
+  .replace(/\/+$/, '')
 
 const nextConfig = {
   typescript: {
@@ -9,11 +12,15 @@ const nextConfig = {
     unoptimized: true,
   },
   async rewrites() {
-    return [
-      { source: '/admin', destination: `${ADMIN_ORIGIN}/admin` },
-      { source: '/admin/:path*', destination: `${ADMIN_ORIGIN}/admin/:path*` },
-      { source: '/api/public/:path*', destination: `${ADMIN_ORIGIN}/api/public/:path*` },
-    ]
+    if (!adminUrl) return []
+    return {
+      afterFiles: [
+        { source: '/admin', destination: `${adminUrl}/admin` },
+        { source: '/admin/:path*', destination: `${adminUrl}/admin/:path*` },
+        { source: '/api/admin/:path*', destination: `${adminUrl}/api/admin/:path*` },
+        { source: '/api/public/:path*', destination: `${adminUrl}/api/public/:path*` },
+      ],
+    }
   },
 }
 
