@@ -20,6 +20,7 @@ export function LightboxGallery({ items, layout = 'grid', className }: Props) {
   const step = (dir: 1 | -1) =>
     setIndex((i) => (i === null ? i : (i + dir + items.length) % items.length))
 
+  const isFive = layout !== 'feature' && items.length === 5
   const gridCols =
     layout === 'feature'
       ? 'grid-cols-2'
@@ -27,9 +28,11 @@ export function LightboxGallery({ items, layout = 'grid', className }: Props) {
         ? 'grid-cols-1 max-w-3xl'
         : items.length === 2
           ? 'grid-cols-1 sm:grid-cols-2'
-          : items.length === 3 || items.length === 5 || items.length === 6
-            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-            : 'grid-cols-2 lg:grid-cols-4'
+          : isFive
+            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-6'
+            : items.length === 3 || items.length === 6
+              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+              : 'grid-cols-2 lg:grid-cols-4'
 
   return (
     <>
@@ -49,6 +52,7 @@ export function LightboxGallery({ items, layout = 'grid', className }: Props) {
             className={cn(
               'group relative overflow-hidden rounded-lg bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
               layout === 'feature' && i === 0 ? 'col-span-2 aspect-[4/3]' : 'aspect-[4/3]',
+              isFive && (i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'),
             )}
           >
             <img
