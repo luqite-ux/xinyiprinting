@@ -5,9 +5,9 @@ export const R2 = {
   iconPng: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/brand/icon.png",
   appleIconPng: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/brand/apple-icon.png",
   banners: [
-    "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/banners/banner-1.webp",
-    "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/banners/banner-2.webp",
-    "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/banners/banner-3.webp",
+    "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/banners/banner-1-hd.webp",
+    "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/banners/banner-2-hd.webp",
+    "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/banners/banner-3-hd.webp",
   ] as const,
   company: {
     entrance: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片1.webp",

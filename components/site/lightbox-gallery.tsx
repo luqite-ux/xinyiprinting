@@ -20,12 +20,23 @@ export function LightboxGallery({ items, layout = 'grid', className }: Props) {
   const step = (dir: 1 | -1) =>
     setIndex((i) => (i === null ? i : (i + dir + items.length) % items.length))
 
+  const gridCols =
+    layout === 'feature'
+      ? 'grid-cols-2'
+      : items.length <= 1
+        ? 'grid-cols-1 max-w-3xl'
+        : items.length === 2
+          ? 'grid-cols-1 sm:grid-cols-2'
+          : items.length === 3 || items.length === 5 || items.length === 6
+            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+            : 'grid-cols-2 lg:grid-cols-4'
+
   return (
     <>
       <div
         className={cn(
-          'grid gap-3',
-          layout === 'feature' ? 'grid-cols-2' : 'grid-cols-2 lg:grid-cols-4',
+          'grid gap-4',
+          gridCols,
           className,
         )}
       >

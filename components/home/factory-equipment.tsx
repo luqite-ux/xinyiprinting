@@ -3,11 +3,12 @@ import { ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/site/reveal'
 import { SectionHeading } from '@/components/site/section-heading'
 import { EQUIPMENT, IMG } from '@/lib/data'
+import { R2 } from '@/lib/r2-assets'
 
 const CARDS = [
   { src: IMG.entrance, title: 'Factory entrance', text: 'Units 102 & 103, Building 13, Hefei', alt: 'Factory entrance with company signage' },
   { src: IMG.rotary, title: 'Rotary label press', text: 'Six-color roll-to-roll label printing', alt: 'Rotary label press in the label workshop' },
-  { src: IMG.heroPress, title: 'Digital color press', text: 'High-speed color and mono digital lines', alt: 'Web press running printed label rolls' },
+  { src: R2.company.digitalColorPress, title: 'Digital color press', text: 'High-speed color and mono digital lines', alt: 'High-speed digital color printing press in the digital workshop' },
   { src: IMG.offset, title: 'Post-press & offset line', text: 'Offset printing feeding binding and finishing', alt: 'Offset press with control platform' },
 ]
 
