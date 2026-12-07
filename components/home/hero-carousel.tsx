@@ -95,7 +95,7 @@ export function HeroCarousel({
               <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
                 <img
                   src={s.image || '/placeholder.svg'}
-                  alt={active ? IMG_ALT[s.image] : ''}
+                  alt={IMG_ALT[s.image] || s.title}
                   className="size-full object-cover"
                   fetchPriority={i === 0 ? 'high' : 'auto'}
                 />
