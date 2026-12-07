@@ -20,8 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
     siteContentMetadata('/', 'en'),
   ])
   const canonicalHost = resolveCanonicalFormalHost(process.env.NEXT_PUBLIC_SITE_URL || process.env.FORMAL_DOMAIN || settings.domain)
-  const siteUrl = `https://${canonicalHost || 'xinyiprinting.vercel.app'}`
-  const robots = scMeta.robots || buildHostAwareRobotsMetadata({ requestHost: canonicalHost || 'xinyiprinting.vercel.app', canonicalHost })
+  const siteUrl = `https://${canonicalHost || 'xinyicustomlabels.com'}`
+  const robots = scMeta.robots || buildHostAwareRobotsMetadata({ requestHost: canonicalHost || 'xinyicustomlabels.com', canonicalHost })
   const titleDefault = scMeta.title || settings.siteTitle
   const description = clampSeoText(scMeta.description || settings.siteDescription, 152)
 
@@ -63,7 +63,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     isPreviewSessionActive(),
   ])
   const canonicalHost = resolveCanonicalFormalHost(process.env.NEXT_PUBLIC_SITE_URL || process.env.FORMAL_DOMAIN || settings.domain)
-  const siteUrl = `https://${canonicalHost || 'xinyiprinting.vercel.app'}`
+  const siteUrl = `https://${canonicalHost || 'xinyicustomlabels.com'}`
 
   const navModule = getPageModule(snapshot, '/', 'navigation')
   const rawNavItems = Array.isArray(navModule?.values?.items)
@@ -75,10 +75,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
     name: settings.legalName,
     alternateName: settings.brandName,
     url: siteUrl,
     logo: settings.logoUrl,
+    email: settings.email || 'info@xinyicustomlabels.com',
     foundingDate: '2006-07-05',
     telephone: settings.phone,
     address: {
@@ -90,12 +92,25 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     },
   }
 
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: siteUrl,
+    name: settings.brandName,
+    publisher: { '@id': `${siteUrl}/#organization` },
+  }
+
   return (
     <html lang="en" className={`${geist.variable} ${archivo.variable} bg-background`}>
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         {previewActive && (
           <div className="bg-amber-500 text-slate-950 text-sm px-4 py-2 flex items-center justify-between gap-4">
@@ -109,7 +124,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         )}
         <Header navItems={rawNavItems} navStyles={navModule?.styles} />
         <main>{children}</main>
-        <Footer />
+        <Footer email={settings.email} />
         {!previewActive && <script src={`/api/public/analytics.js?tenantId=${TENANT_ID}`} async />}
       </body>
     </html>

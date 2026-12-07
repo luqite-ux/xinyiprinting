@@ -8,6 +8,8 @@ export const COMPANY = {
     'Units 102 & 103, Building 13, Zhongnan High-Tech Jinxiang Intelligent Manufacturing Industrial Park, Intersection of Fenglehe Avenue and Leiyang Road, Huagang Town, Feixi County, Hefei, Anhui, China',
   phone: '+86 135 0569 4929',
   phoneHref: 'tel:+8613505694929',
+  email: 'info@xinyicustomlabels.com',
+  emailHref: 'mailto:info@xinyicustomlabels.com',
   markets: ['Europe', 'North America', 'Southeast Asia'],
 }
 

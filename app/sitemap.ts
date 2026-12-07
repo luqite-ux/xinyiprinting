@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const h = await headers()
   const reqHost = normalizeHost(h.get('x-forwarded-host') || h.get('host'))
   const canonical = resolveCanonicalFormalHost(process.env.NEXT_PUBLIC_SITE_URL || process.env.FORMAL_DOMAIN || '')
-  const base = `https://${canonical || reqHost || 'xinyiprinting.vercel.app'}`
+  const base = `https://${canonical || reqHost || 'xinyicustomlabels.com'}`
 
   const staticRoutes = ['', '/products', '/cases', '/factory', '/certifications', '/about', '/news', '/contact']
   const [products, articles] = await Promise.all([getProducts(), getArticles()])

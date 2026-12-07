@@ -1,9 +1,10 @@
 import Link from 'next/link'
-import { MapPin, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { COMPANY, IMG, NAV } from '@/lib/data'
 
-export function Footer() {
+export function Footer({ email }: { email?: string }) {
   const year = new Date().getFullYear()
+  const displayEmail = email || COMPANY.email
   return (
     <footer className="bg-ink text-ink-foreground">
       <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.4fr]">
@@ -44,6 +45,12 @@ export function Footer() {
               <Phone className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <a href={COMPANY.phoneHref} className="hover:text-white">{COMPANY.phone}</a>
             </li>
+            {displayEmail && (
+              <li className="flex gap-3">
+                <Mail className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <a href={`mailto:${displayEmail}`} className="hover:text-white">{displayEmail}</a>
+              </li>
+            )}
           </ul>
         </div>
       </div>
