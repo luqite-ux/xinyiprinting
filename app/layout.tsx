@@ -22,11 +22,15 @@ export async function generateMetadata(): Promise<Metadata> {
   const canonicalHost = resolveCanonicalFormalHost(process.env.NEXT_PUBLIC_SITE_URL || process.env.FORMAL_DOMAIN || settings.domain)
   const siteUrl = `https://${canonicalHost || 'xinyicustomlabels.com'}`
   const robots = scMeta.robots || buildHostAwareRobotsMetadata({ requestHost: canonicalHost || 'xinyicustomlabels.com', canonicalHost })
-  const titleDefault = scMeta.title || settings.siteTitle
+  const rawTitle = scMeta.title || settings.siteTitle
+  const titleDefault = rawTitle.length > 65 ? 'Xinyi Printing | Custom Instruction Manuals & Labels' : rawTitle
   const description = clampSeoText(scMeta.description || settings.siteDescription, 152)
 
   return {
     metadataBase: new URL(siteUrl),
+    alternates: {
+      canonical: '/',
+    },
     title: {
       default: titleDefault,
       template: `%s | ${settings.brandName}`,

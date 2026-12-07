@@ -6,6 +6,7 @@ import { getProducts, getTenantSettings } from '@/lib/supabase-data'
 export const revalidate = 60
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact & Request a Quote',
   description: 'Send your custom manual or self-adhesive label specifications to Hefei Xinyi Printing Co., Ltd.',
 }

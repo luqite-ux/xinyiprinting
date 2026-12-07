@@ -11,6 +11,7 @@ import { getProducts } from '@/lib/supabase-data'
 export const revalidate = 60
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/cases' },
   title: 'Application Cases',
   description: 'How Hefei Xinyi Printing pairs instruction manuals and self-adhesive labels across five export industries.',
 }

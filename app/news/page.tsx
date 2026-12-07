@@ -9,6 +9,7 @@ import { getArticles } from '@/lib/supabase-data'
 export const revalidate = 60
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/news' },
   title: 'News',
   description: 'Factory updates and printing announcements from Hefei Xinyi Printing Co., Ltd.',
 }

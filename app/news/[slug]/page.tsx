@@ -11,7 +11,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const article = await getArticleBySlug(slug)
   if (!article) return {}
-  return { title: article.title, description: article.summary || article.title }
+  return {
+    title: article.title,
+    description: article.summary || article.title,
+    alternates: { canonical: `/news/${slug}` },
+  }
 }
 
 export default async function NewsDetailPage({ params }: { params: Promise<{ slug: string }> }) {

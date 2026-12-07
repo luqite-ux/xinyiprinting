@@ -3,6 +3,7 @@ import { CertificateShowcase } from '@/components/site/certificate-showcase'
 import { PageHero } from '@/components/site/page-hero'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/certifications' },
   title: 'Certifications',
   description: 'High-Tech Enterprise Certificate, RoHS attestation, printing business license and business license.',
 }

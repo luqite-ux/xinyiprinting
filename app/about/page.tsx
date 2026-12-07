@@ -10,6 +10,7 @@ import { getTenantSettings } from '@/lib/supabase-data'
 export const revalidate = 60
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'About Us',
   description: 'Founded July 5, 2006, Hefei Xinyi Printing Co., Ltd. is a 3,600 m² source factory for instruction manuals and self-adhesive labels.',
 }

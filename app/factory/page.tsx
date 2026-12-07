@@ -8,6 +8,7 @@ import { Reveal } from '@/components/site/reveal'
 import { EQUIPMENT, FACTORY_GALLERY, LINES, WORKSHOPS } from '@/lib/data'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/factory' },
   title: 'Factory & Equipment',
   description: 'Tour Hefei Xinyi Printing 3,600 m² plant, six standardized workshops, four lines and 80% automated printing fleet.',
 }

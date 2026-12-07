@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: p.name,
     description: clampSeoText(p.summary, 152),
+    alternates: { canonical: `/products/${slug}` },
     openGraph: { title: p.name, description: clampSeoText(p.summary, 152), images: [p.image_url] },
   }
 }

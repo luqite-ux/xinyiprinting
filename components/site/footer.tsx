@@ -11,7 +11,7 @@ export function Footer({ email }: { email?: string }) {
         <div>
           <Link href="/" className="inline-flex items-center gap-3" aria-label="Xinyi Printing home">
             <span className="rounded-md bg-white p-1.5">
-              <img src={IMG.logo || '/placeholder.svg'} alt="" className="h-9 w-auto object-contain" />
+              <img src={IMG.logo || '/placeholder.svg'} alt="Xinyi Printing logo" className="h-9 w-auto object-contain" />
             </span>
             <span className="font-display text-xl font-bold tracking-tight">Xinyi Printing</span>
           </Link>

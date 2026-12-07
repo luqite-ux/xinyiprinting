@@ -34,7 +34,7 @@ export function Header({
     <header className="sticky top-0 z-50 border-b border-border bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
       <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[72px]">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Xinyi Printing home">
-          <img src={IMG.logo || '/placeholder.svg'} alt="" className="h-9 w-auto object-contain" />
+          <img src={IMG.logo || '/placeholder.svg'} alt="Xinyi Printing logo" className="h-9 w-auto object-contain" />
           <span className="font-display text-lg font-bold leading-none tracking-tight text-foreground">
             Xinyi Printing
           </span>

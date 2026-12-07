@@ -6,6 +6,7 @@ import { getCategories, getProducts } from '@/lib/supabase-data'
 export const revalidate = 60
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/products' },
   title: 'Products',
   description: 'Custom instruction manuals, package leaflets and self-adhesive labels up to 285 × 285 mm from Hefei Xinyi Printing.',
 }
