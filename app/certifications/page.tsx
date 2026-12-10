@@ -1,20 +1,40 @@
 import type { Metadata } from 'next'
-import { CertificateShowcase } from '@/components/site/certificate-showcase'
+import { CertificateShowcase, PatentShowcase } from '@/components/site/certificate-showcase'
 import { PageHero } from '@/components/site/page-hero'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/certifications' },
-  title: 'Certifications',
-  description: 'High-Tech Enterprise Certificate, RoHS attestation, printing business license and business license.',
+  title: 'Certifications & Utility Model Patents',
+  description: 'High-Tech Enterprise Certificate, RoHS attestation, printing business license, business license and 10 CNIPA utility model patents.',
 }
 
 export default function CertificationsPage() {
   return (
     <>
-      <PageHero title="Certifications" description="Each credential is shown separately. Select a certificate to enlarge it." crumbs={[{ label: 'Certifications' }]} />
+      <PageHero
+        title="Certifications & Patents"
+        description="Each corporate credential and CNIPA utility model patent is presented individually. Select any certificate to inspect the full scan."
+        crumbs={[{ label: 'Certifications' }]}
+      />
       <section className="py-12 lg:py-16">
         <div className="container-x">
           <CertificateShowcase detailed />
+        </div>
+      </section>
+      <section id="patents" className="border-t border-border bg-muted/40 py-12 lg:py-16">
+        <div className="container-x">
+          <div className="mb-8 max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Intellectual Property · 10 Granted Patents
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
+              CNIPA Utility Model Patent Certificates
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              In-house R&amp;D patents granted to Hefei Xinyi Printing Co., Ltd. across flatbed printing, ink drying, adhesive binding, paper gluing, creasing, hot foil stamping and lamination equipment.
+            </p>
+          </div>
+          <PatentShowcase />
         </div>
       </section>
       <section className="bg-muted py-12 lg:py-16">

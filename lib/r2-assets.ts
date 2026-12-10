@@ -31,5 +31,17 @@ export const R2 = {
     printingLicenseAlt: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/certs/img-201.webp",
     businessLicense: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/certs/img-203.webp",
     businessLicenseCopy: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/certs/xlsx-image1.webp",
+    patents: [
+      "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/certs/patent-01.webp",
+      "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/certs/patent-02.webp",
+      "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/certs/patent-03.webp",
+      "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/certs/patent-04.webp",
+      "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/certs/patent-05.webp",
+      "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/certs/patent-06.webp",
+      "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/certs/patent-07.webp",
+      "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/certs/patent-08.webp",
+      "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/certs/patent-09.webp",
+      "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/certs/patent-10.webp",
+    ] as const,
   },
 } as const
