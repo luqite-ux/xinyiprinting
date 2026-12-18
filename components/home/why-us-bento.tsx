@@ -6,50 +6,48 @@ import { WHY } from '@/lib/data'
 import { cn } from '@/lib/utils'
 
 const ICONS = [Factory, Layers, Cog, Truck, Globe]
-const LAYOUT = [
-  'lg:col-span-3 lg:row-span-2 bg-ink text-ink-foreground border-ink',
-  'lg:col-span-3 bg-card',
-  'lg:col-span-3 bg-card',
-  'lg:col-span-3 bg-secondary',
-  'lg:col-span-3 bg-primary text-primary-foreground border-primary',
+const SPAN_CLASSES = [
+  'lg:col-span-2',
+  'lg:col-span-2',
+  'lg:col-span-2',
+  'lg:col-span-3',
+  'md:col-span-2 lg:col-span-3',
 ]
 
 export function WhyUsBento() {
   return (
-    <section id="home-why-us-bento" className="bg-muted py-16 lg:py-24">
+    <section id="home-why-us-bento" className="border-t border-border/60 bg-white py-16 lg:py-24">
       <div className="container-x">
         <SectionHeading eyebrow="Why Xinyi" title="A factory built around manuals and labels" />
-        <div className="mt-10 grid gap-4 lg:grid-cols-6">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
           {WHY.map((w, i) => {
             const Icon = ICONS[i]
-            const dark = i === 0 || i === 4
             return (
-              <Reveal key={w.title} delay={i * 80} className={cn('flex', LAYOUT[i].split(' ').filter((c) => c.startsWith('lg:')).join(' '))}>
+              <Reveal key={w.title} delay={i * 70} className={cn('flex', SPAN_CLASSES[i])}>
                 <article
                   tabIndex={0}
-                  className={cn(
-                    'group flex w-full flex-col rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:hover:translate-y-0 sm:p-8',
-                    LAYOUT[i].split(' ').filter((c) => !c.startsWith('lg:')).join(' '),
-                    i === 0 && 'justify-between',
-                  )}
+                  className="group flex w-full flex-col justify-between rounded-2xl border border-border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:hover:translate-y-0 sm:p-7"
                 >
                   <div>
-                    <div className="flex items-center justify-between">
-                      <span className={cn('flex size-11 items-center justify-center rounded-lg', dark ? 'bg-white/15' : 'bg-primary/10 text-primary')}>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         <Icon className="size-5" aria-hidden="true" />
                       </span>
-                      <span className={cn('text-xs font-semibold uppercase tracking-widest', dark ? 'text-white/70' : 'text-primary')}>{w.kicker}</span>
+                      <span className="text-right text-xs font-semibold uppercase tracking-widest text-primary">{w.kicker}</span>
                     </div>
-                    <h3 className={cn('mt-6 font-display font-bold leading-tight text-balance', i === 0 ? 'text-3xl sm:text-4xl' : 'text-xl')}>{w.title}</h3>
-                    <p className={cn('mt-3 text-sm leading-relaxed sm:text-base', dark ? 'text-white/80' : 'text-muted-foreground')}>{w.body}</p>
+                    <h3 className="mt-5 font-display text-xl font-bold leading-snug text-foreground text-balance">{w.title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{w.body}</p>
                   </div>
-                  <ul className="mt-5 grid grid-rows-[1fr] gap-y-2 text-sm md:grid-rows-[0fr] md:opacity-0 md:transition-all md:duration-300 md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100 md:group-focus-visible:opacity-100 md:max-h-0 md:overflow-hidden md:group-hover:max-h-32 md:group-focus-visible:max-h-32 motion-reduce:md:max-h-none motion-reduce:md:opacity-100">
-                    {w.points.map((p) => (
-                      <li key={p} className="flex items-start gap-2">
-                        <Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> {p}
-                      </li>
-                    ))}
-                  </ul>
+                  {w.points.length > 0 && (
+                    <ul className="mt-5 space-y-2 border-t border-border/60 pt-4 text-sm text-foreground/85">
+                      {w.points.map((p) => (
+                        <li key={p} className="flex items-start gap-2">
+                          <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </article>
               </Reveal>
             )
