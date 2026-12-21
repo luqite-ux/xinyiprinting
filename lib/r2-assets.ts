@@ -12,7 +12,7 @@ export const R2 = {
   company: {
     entrance: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片1.webp",
     offsetPress: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片2.webp",
-    pressControl: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片3.webp",
+    pressControl: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/laminator-clean-v1.webp",
     foldingMachine: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片4.webp",
     office: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/co-图片5.webp",
     digitalColorPress: "https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/xinyiprinting/media/factory/digital-press-line-clean-v2.webp",
